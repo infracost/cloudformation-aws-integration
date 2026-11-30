@@ -38,7 +38,9 @@ Parameters:
     Description: >-
       Optional suffix appended to all role/policy names this stack creates.
       Useful for creating multiple roles in the same account for testing
-      purposes. Limited to 26 characters because the longest generated
+      purposes. The role is always named infracost-readonly<suffix>, because
+      Infracost Cloud can only assume roles whose name starts with infracost.
+      Limited to 26 characters because the longest generated
       policy name (infracost-management-account-readonly) must stay within
       IAM's 64-character name limit.
 
@@ -240,6 +242,8 @@ Resources:
   # Cross-account role
   # ---------------------------------------------------------------------
 
+  # Infracost Cloud can only assume roles whose name starts with "infracost".
+  # Keep that prefix if you copy or change this resource.
   CrossAccountRole:
     Type: AWS::IAM::Role
     Properties:
