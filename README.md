@@ -28,7 +28,8 @@ accounts at once).
 Always created:
 
 - A cross-account IAM role (`infracost-readonly`) that Infracost Cloud assumes, scoped
-  with an external ID condition.
+  with an external ID condition. Infracost Cloud can only assume roles whose name starts
+  with `infracost`, so keep that prefix if you copy or adapt this template.
 - The AWS-managed `ViewOnlyAccess` policy, plus a small set of read-only actions
   it doesn't cover (tag-fetching APIs, a few EC2 describes, and Bedrock catalog
   and application inference-profile metadata reads). Profile metadata access covers
